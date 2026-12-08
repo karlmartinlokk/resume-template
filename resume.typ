@@ -1,15 +1,20 @@
 #import "@preview/clickworthy-resume:1.1.0": *
+#import "icons.typ": *
 
 // Personal Information
 #let name = "Karl-Martin Lokk"
 #let role = "" //optional role under name, only use if you're actually a senior specialist
 #let email = "karlmartin.lokk@gmail.com"
-#let github = "github.com/karlmartinlokk"
-#let linkedin = "linkedin.com/in/karlmartinlokk"
+#let github = "karlmartinlokk"   // GitHub username
+#let linkedin = "karlmartinlokk" // LinkedIn profile name
+#let website = ""                // optional, leave empty to hide
 #let contacts = (
-  [#link("mailto:" + email)[#email]],
-  [#link("https://" + github)[#github]],
-  [#link("https://" + linkedin)[#linkedin]],
+  contact-line(
+    contact(mail-svg, "mailto:" + email, email),
+    if website != "" { contact(link-svg, "https://" + website, website) },
+    contact(github-svg, "https://github.com/" + github, "github.com/" + github),
+    contact(linkedin-svg, "https://linkedin.com/in/" + linkedin, "linkedin.com/in/" + linkedin),
+  ),
 )
 #let location = "Tartu / Tallinn, Estonia"
 
@@ -23,7 +28,7 @@
 #let lang = "en"
 #let margin = (
   top: 1cm,
-  bottom: 0cm,
+  bottom: 1cm,
   left: 1cm,
   right: 1cm,
 )
@@ -116,7 +121,7 @@
 )
 
 // Awards
-= Awards and Certifications
+= Awards & Certifications
 #exp(
   title: "Full Stack Open: Full Stack Web Development",
   organization: "University of Helsinki",
@@ -137,12 +142,6 @@
 // Skills
 = Skills
 #skills((
-  ("Expertise", (
-    [Full-Stack Web Development],
-    [REST APIs],
-    [Algorithms & Data Structures],
-    [Team Leadership],
-  )),
   ("Technologies", (
     [React],
     [Node.js],
